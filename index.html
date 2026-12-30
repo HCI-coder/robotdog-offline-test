@@ -96,7 +96,7 @@ a{color:inherit}
 <section class="band"><div class="in">
 <h2>沒網路時，走得沒有比較慢</h2>
 <p>第 5 點到第 16 點這段路，第一圈全程斷線，第二圈全程連線，正好可以直接比。</p>
-<div class="tot"><div><b style="color:var(--red)">78.4 秒</b>第一圈，斷線</div><div><b>81.1 秒</b>第二圈，連線</div></div>
+<div class="tot"><div><b style="color:var(--red)">95.6 秒</b>第一圈，斷線</div><div><b>96.5 秒</b>第二圈，連線</div></div>
 <div id="legs"></div>
 <p style="margin-top:16px">整圈來看，第一圈 126 秒（多半在斷線中），同一天下午有網路時走一圈也是 126 秒。第二圈 142 秒，多出來的時間主要是起點不同：要先從第 16 點走回第 1 點。</p>
 </div></section>
@@ -145,7 +145,7 @@ const draw=()=>{
 };
 const ro=new ResizeObserver(draw);ro.observe(ch);draw();
 
-const L=[];for(let i=4;i<15;i++)L.push([i+1,D.go[i+1]-D.go[i],D.go[i+17]-D.go[i+16]]);
+const L=[];for(let i=5;i<16;i++)L.push([i,D.go[i+1]-D.go[i],D.go[i+17]-D.go[i+16]]);
 document.getElementById('legs').innerHTML=L.map(([n,a,b])=>`<div class="leg"><span>第 ${n}→${n+1} 點</span><div><div><i class="o" style="width:${a/24*80}%"></i>${a.toFixed(1)}</div><div><i style="width:${b/24*80}%"></i>${b.toFixed(1)}</div></div></div>`).join('')+'<p class="s" style="margin-top:8px">單位：秒。紅色是斷線那圈，另一色是連線那圈。</p>';
 
 const E=[[216.3,'連線放開'],[217.7,'狗登入平台成功'],[219.2,'到第 5 點，往第 6 點'],[243,'到第 9 點，往第 10 點'],[266.7,'到第 10 點，往第 11 點'],[280.7,'到第 12 點，往第 13 點'],[297.5,'到第 15 點，往第 16 點'],[315.7,'走完第二圈，開始第三圈'],[336.1,'到第 1 點，往第 2 點'],[346.5,'人按下急停鈕，任務暫停']];
